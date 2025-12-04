@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="country">Select Country:</label>
+<select id="country">
+  <option value="">--Select--</option>
+  <option value="nigeria">Nigeria</option>
+  <option value="ghana">Ghana</option>
+  <option value="spain">Spain</option>
+  <option value="other">Other</option>
+</select>
+
+<!-- Hidden text input -->
+<input type="text" id="otherCountry" placeholder="Type your country" style="display:none;">
+
+<script>
+  const selectBox = document.getElementById('country');
+  const otherInput = document.getElementById('otherCountry');
+
+  selectBox.addEventListener('change', function () {
+    if (this.value === 'other') {
+      otherInput.style.display = 'block';  // show input
+    } else {
+      otherInput.style.display = 'none';   // hide input
+      otherInput.value = "";               // optional: clear field
+    }
+  });
+</script>
+
+<label for="">Select Country:</label>
+    <input list="countries" name="country" id="country" placeholder="Select your country">
+    <datalist id="countries">
+      <option value="Nigeria">Nigeria</option>
+      <option value="Ghana">Ghana</option>
+      <option value="Spain">Spain</option>
+    </datalist>
+
+</body>
+</html>
